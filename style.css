@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Default Theme (Spring) */
+    --bg-gradient: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    --card-bg: rgba(255, 255, 255, 0.25);
+    --card-border: rgba(255, 255, 255, 0.4);
+    --text-color: #2d3436;
+    --accent-color: #ff8b94;
+    --button-bg: rgba(255, 255, 255, 0.4);
+    --button-hover: rgba(255, 255, 255, 0.6);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="summer"] {
+    --bg-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --card-bg: rgba(255, 255, 255, 0.3);
+    --text-color: #004e92;
+    --accent-color: #ff9f43;
+}
+
+[data-theme="autumn"] {
+    --bg-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --card-bg: rgba(255, 255, 255, 0.25);
+    --text-color: #5d2a2a;
+    --accent-color: #e17055;
+    /* Alternative autumn gradient */
+    --bg-gradient: linear-gradient(135deg, #e5b466 0%, #e06c36 100%);
+}
+
+[data-theme="winter"] {
+    --bg-gradient: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    --card-bg: rgba(255, 255, 255, 0.35);
+    --text-color: #2c3e50;
+    --accent-color: #74b9ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.5s ease;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-size: 200% 200%;
+    animation: gradientMove 15s ease infinite;
+    position: relative;
+    overflow: hidden;
+    /* Prevent scrollbars from effects */
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transform: translateY(0);
+    z-index: 10;
+    /* Keep content above effects */
+    position: relative;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 4px solid var(--card-border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.school-info {
+    font-weight: 600;
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--accent-color);
+}
+
+.theme-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.theme-btn {
+    background: var(--button-bg);
+    border: 1px solid var(--card-border);
+    padding: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.theme-btn:hover {
+    background: var(--button-hover);
+    transform: scale(1.02);
+}
+
+.theme-btn i {
+    font-size: 1.2rem;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .theme-switcher {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Seasonal Effects */
+.effect-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Rain Effect (Spring) */
+.raindrop {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.6);
+    width: 2px;
+    height: 10px;
+    top: -10px;
+    animation: rainFall 1s linear infinite;
+}
+
+@keyframes rainFall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Snow Effect (Winter) */
+.snowflake {
+    position: absolute;
+    color: #fff;
+    font-size: 1em;
+    top: -20px;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Leaf Effect (Autumn) */
+.leaf {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #e17055;
+    border-radius: 5px 0 5px 0;
+    top: -20px;
+    opacity: 0.8;
+    animation: leafFall linear infinite;
+}
+
+@keyframes leafFall {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(20px, 25vh) rotate(45deg);
+    }
+
+    50% {
+        transform: translate(-20px, 50vh) rotate(90deg);
+    }
+
+    75% {
+        transform: translate(20px, 75vh) rotate(135deg);
+    }
+
+    100% {
+        transform: translate(0, 100vh) rotate(180deg);
+    }
+}
+
+/* Sun Effect (Summer) */
+.sun-ray {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200vw;
+    height: 200vw;
+    background: radial-gradient(circle, rgba(255, 255, 200, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+    transform: translate(-50%, -50%);
+    animation: sunRotate 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes sunRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zehra Akkanat | Kişisel Web Sayfası</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="spring">
+
+    <div class="container">
+        <!-- Placeholder for user image, using a nice gradient avatar for now -->
+        <div class="profile-img" style="background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%); margin: 0 auto 1.5rem auto; display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-user" style="font-size: 3rem; color: white;"></i>
+        </div>
+        
+        <h1>Merhaba, Ben Zehra!</h1>
+        <div class="subtitle">
+            Bilişim Teknolojileri Öğrencisi
+            <span class="school-info">Nene Hatun Mesleki ve Teknik Anadolu Lisesi<br>Antalya / Korkuteli</span>
+        </div>
+
+        <p style="margin-bottom: 2rem; color: var(--text-color); opacity: 0.8;">
+            Web tasarımı ve kodlama dünyasına adım atıyorum. Mevsimleri çok seviyorum, bu yüzden sitemde favori mevsimini seçebilirsin!
+        </p>
+
+        <div class="theme-switcher">
+            <button class="theme-btn" data-set-theme="spring">
+                <i class="fa-solid fa-seedling"></i> İlkbahar
+            </button>
+            <button class="theme-btn" data-set-theme="summer">
+                <i class="fa-solid fa-sun"></i> Yaz
+            </button>
+            <button class="theme-btn" data-set-theme="autumn">
+                <i class="fa-solid fa-leaf"></i> Sonbahar
+            </button>
+            <button class="theme-btn" data-set-theme="winter">
+                <i class="fa-solid fa-snowflake"></i> Kış
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
